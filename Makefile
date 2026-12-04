@@ -1,14 +1,6 @@
 .PHONY: sync
 
-mgree_bib.html : mgree.bib
+mgree_bib.html: mgree.bib
 	TMPDIR="." bibtex2html mgree.bib
+	sed -i -E 's|mgree\.html|papers.html|g' mgree_bib.html
 	-rm mgree.html 
-
-#sync : mgree_bib.html
-#	@echo MOUNTING WEBSPACE
-#	@if mount | grep www; then umount ~/www; fi
-#	@pomona-www || { echo Are you on the VPN? && exit 2 ; }
-#	@echo SYNCING POMONA
-#	@rsync --exclude '*~' --exclude Makefile --exclude .git --exclude .gitignore --exclude .DS_Store --exclude courses --inplace --progress -CWaurv . ~/www/
-#	@echo CLEANING UP
-#	@umount ~/www
