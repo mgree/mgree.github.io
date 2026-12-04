@@ -161,3 +161,15 @@ a#headshot:hover img {
     color: white;
     display: inline-block;
 }
+
+/* jumping to a paper (papers.html#KEY) or bib entry (mgree_bib.html#KEY) */
+div.title:target, pre:target {
+    background-color: #eee;
+    border-radius: 4px;
+}
+
+.bibtex pre {
+    margin-left: 1em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

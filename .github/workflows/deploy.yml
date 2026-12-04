@@ -17,10 +17,24 @@ jobs:
         with:
           lfs: true
 
-      - name: Build site
+      - name: Install bibtex2html
         run: |
-            make
-            tree
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bibtex2html
+
+      - name: Check mgree_bib.html is up to date
+        run: |
+          make -B mgree_bib.html
+          if ! git diff --exit-code -- mgree_bib.html; then
+            echo "::error file=mgree_bib.html::mgree_bib.html is stale; run 'make' and commit the result"
+            exit 1
+          fi
+
+      - name: Check shared page content (SEE ALSO, footer, head)
+        run: make check
+
+      - name: Show site
+        run: tree
 
       - name: Deploy
         run: |
@@ -35,4 +49,4 @@ jobs:
             User ${{ secrets.HOST_USER }}
             IdentityFile ~/.ssh/id_rsa
           EOF
-          rsync --exclude '*~' --exclude Makefile --exclude '.git*' --exclude .ssh --exclude .gitignore --exclude .DS_Store -Carv . deploy:greenberg.science
+          rsync --exclude '*~' --exclude Makefile --exclude _templates --exclude '.git*' --exclude .ssh --exclude .gitignore --exclude .DS_Store -Carv . deploy:greenberg.science
