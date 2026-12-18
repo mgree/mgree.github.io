@@ -49,4 +49,4 @@ jobs:
             User ${{ secrets.HOST_USER }}
             IdentityFile ~/.ssh/id_rsa
           EOF
-          rsync --exclude '*~' --exclude Makefile --exclude _templates --exclude '.git*' --exclude .ssh --exclude .gitignore --exclude .DS_Store -Carv . deploy:greenberg.science
+          rsync --include .htaccess --exclude '*~' --exclude Makefile --exclude _templates --exclude '.git*' --exclude .ssh --exclude .gitignore --exclude .DS_Store -Carv . deploy:greenberg.science

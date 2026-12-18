@@ -1,0 +1,30 @@
+# Apache config for greenberg.science (NearlyFreeSpeech.NET).
+# Deployed by .github/workflows/deploy.yml.
+
+# mgree.bib otherwise goes out with no Content-Type at all.
+AddType text/plain .bib
+AddCharset utf-8 .bib
+
+# woff2 is already compressed; gzipping it again only adds bytes.
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Request_URI "\.woff2$" no-gzip dont-vary
+</IfModule>
+
+# Caching. Nothing here is fingerprinted, so HTML and the .bib always
+# revalidate (cheap: Apache sends ETag/Last-Modified, so the answer is
+# usually a 304), CSS is cached for a day, and assets that essentially
+# never change are cached for longer.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|bib)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.css$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  <FilesMatch "\.(pdf|key|odp|pptx|zip|tgz)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(woff2|png|jpe?g|mp3)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
